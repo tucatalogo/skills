@@ -8,6 +8,7 @@ mantener sus datos al día con la API.
 |---|---|
 | [`armar-catalogo`](skills/armar-catalogo/SKILL.md) | Arma el catálogo de un negocio como JSON para ver en [tucatalogo.co/arma-tu-catalogo](https://tucatalogo.co/arma-tu-catalogo). No necesita cuenta. |
 | [`tucatalogo-api`](skills/tucatalogo-api/SKILL.md) | Lee y actualiza productos, líneas, colecciones, blogs y pedidos de tu negocio con tu api key. |
+| [`tucatalogo-ayuda`](skills/tucatalogo-ayuda/SKILL.md) | Te explica cómo configurar cualquier cosa del portal (variantes, entregas, métodos de pago, inventarios...) leyendo la wiki oficial. No necesita cuenta. |
 
 ## Instalar
 
