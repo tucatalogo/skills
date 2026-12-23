@@ -10,19 +10,27 @@ Catálogo usando su api key.
 
 ## 1. Credenciales
 
-Antes de cualquier llamada, revisa que existan las credenciales:
+Las credenciales son los CSV que el usuario descarga del portal y copia,
+sin editar, a `credentials/` (cualquier nombre terminado en `.csv`). Cada
+CSV trae el id del negocio, la api key, la URL de su API y el nombre del
+negocio, así que no hace falta configurar nada más.
 
-- variables `TUCATALOGO_TENANT_ID` y `TUCATALOGO_API_KEY` (en el entorno o
-  en un `.env` de la carpeta de trabajo), o
-- el CSV del portal en `credentials/api-key.csv`.
+Antes de la primera llamada corre `tc-api.sh negocios`:
 
-Si no hay ninguna, no las pidas pegadas en el chat: explica cómo sacarlas
-con [references/credenciales.md](references/credenciales.md) y espera a
-que el usuario las guarde.
+- **Ninguno**: no pidas la api key pegada en el chat. Explica cómo sacarla
+  con [references/credenciales.md](references/credenciales.md) y espera a
+  que el usuario guarde el CSV.
+- **Uno**: el script lo usa solo.
+- **Varios**: usa el negocio que el usuario nombró ("edita algo en
+  Titín") anteponiendo `TUCATALOGO_NEGOCIO=<nombre>` a cada llamada. Si no
+  nombró ninguno, pregúntale cuál, mostrando la lista.
 
-La API por defecto es `https://api.tucatalogo.co`. Si
-`TUCATALOGO_API_URL` está definida, úsala: el negocio vive en otra
-plataforma construida sobre Tu Catálogo y todo lo demás funciona igual.
+`tc-api.sh negocios` nunca muestra la llave. Tampoco abras ni imprimas los
+CSV tú: el script los lee.
+
+Si las variables `TUCATALOGO_TENANT_ID` y `TUCATALOGO_API_KEY` están
+definidas (entorno o `.env`), el script las usa en vez de los CSV. Un CSV
+viejo, sin URL, usa `TUCATALOGO_API_URL` o `https://api.tucatalogo.co`.
 
 ## 2. Llamadas
 
@@ -33,6 +41,7 @@ usuario (ahí busca el `.env` y `credentials/`):
 <carpeta-de-esta-skill>/scripts/tc-api.sh GET /api/api-keys/me
 <carpeta-de-esta-skill>/scripts/tc-api.sh GET /api/lines
 <carpeta-de-esta-skill>/scripts/tc-api.sh PATCH /api/lines/<slug> '{"name":"..."}' --yes
+TUCATALOGO_NEGOCIO=titin <carpeta-de-esta-skill>/scripts/tc-api.sh GET /api/lines
 ```
 
 Imprime la respuesta y al final `[HTTP <código>]`. Prueba primero con

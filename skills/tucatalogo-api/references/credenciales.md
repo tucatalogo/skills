@@ -17,33 +17,35 @@ negocio: productos, líneas, colecciones, blogs y pedidos.
 2. Ve a **Configuración → API Keys**.
 3. Toca **Nueva api key**, ponle un nombre (ej. "IA en mi computador") y
    elige cuándo vence: 30, 90, 180 o 365 días, o sin vencimiento.
-4. Toca **Descargar**. Se baja un archivo `api-key-<prefijo>.csv` con dos
-   columnas: `tenantId,apiKey`.
+4. Toca **Descargar**. Se baja un archivo `api-key-<negocio>-<prefijo>.csv`
+   con el id de tu negocio, la api key, la URL de la API y el nombre del
+   negocio.
 
 La api key solo se muestra una vez. Si cierras la ventana sin descargarla,
 revócala y crea otra.
 
 ## Dónde ponerla
 
-Elige una de las dos formas:
+Copia el CSV, sin editarlo ni cambiarle el nombre, a la carpeta
+`credentials/` donde trabajas. Eso es todo: el CSV ya dice a qué API
+conectarse, así que sirve igual para tucatalogo.co que para otra
+plataforma construida sobre Tu Catálogo.
 
-- **Archivo**: copia el CSV, sin editarlo, a `credentials/api-key.csv` en
-  la carpeta donde trabajas.
-- **Variables de entorno** (o un archivo `.env`):
-
-  ```bash
-  TUCATALOGO_TENANT_ID=<tenantId del CSV>
-  TUCATALOGO_API_KEY=<apiKey del CSV>
-  ```
-
-Si tu negocio no está en tucatalogo.co sino en otra plataforma construida
-sobre Tu Catálogo, agrega también la URL de su API:
+**Varios negocios**: pon un CSV por negocio en la misma carpeta y dile a
+la IA en cuál trabajar ("muéstrame las líneas de Titín"). Para ver cuáles
+tienes:
 
 ```bash
-TUCATALOGO_API_URL=https://api.<dominio-de-tu-plataforma>
+<carpeta-de-la-skill>/scripts/tc-api.sh negocios
 ```
 
-Sin esa variable se usa `https://api.tucatalogo.co`.
+**Sin CSV** (opcional): define en el entorno o en un `.env`
+`TUCATALOGO_TENANT_ID` y `TUCATALOGO_API_KEY`, y `TUCATALOGO_API_URL` si
+tu negocio no está en tucatalogo.co.
+
+**CSV descargado antes** (solo `tenantId,apiKey`): sigue sirviendo. Si tu
+negocio no está en tucatalogo.co, define `TUCATALOGO_API_URL`, o crea una
+api key nueva para bajar el CSV completo.
 
 ## Cuidados
 
@@ -60,6 +62,7 @@ Sin esa variable se usa `https://api.tucatalogo.co`.
 
 Debe terminar en `[HTTP 200]`. Errores comunes:
 
-- **Faltan credenciales**: el CSV no está en `credentials/api-key.csv` o
-  faltan las variables.
+- **Faltan credenciales**: no hay ningún CSV en `credentials/`.
+- **Hay varios negocios configurados**: di en cuál trabajar
+  (`TUCATALOGO_NEGOCIO=<nombre>`).
 - **401 / 403**: la api key venció, se revocó o es de otro negocio.

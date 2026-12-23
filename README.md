@@ -28,9 +28,11 @@ IA que pueda correr comandos en tu computador.
 Para `tucatalogo-api` necesitas la api key de tu negocio. Cómo sacarla y
 dónde guardarla: [credenciales](skills/tucatalogo-api/references/credenciales.md).
 
-Por defecto se usa `https://api.tucatalogo.co`. Si tu negocio está en otra
-plataforma construida sobre Tu Catálogo, define `TUCATALOGO_API_URL` con
-la URL de su API.
+Descarga el CSV del portal y cópialo, sin editarlo, a `credentials/` en
+la carpeta donde trabajas. El CSV ya trae la URL de la API de tu
+plataforma, sea tucatalogo.co u otra construida sobre Tu Catálogo. Si
+manejas varios negocios, pon un CSV por cada uno y dile a la IA en cuál
+trabajar.
 
 ## Un workspace listo
 
