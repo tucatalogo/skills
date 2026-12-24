@@ -19,11 +19,17 @@ responde con lo que dice, usando las mismas palabras del portal.
   inventarios, proveedores, gastos).
 
 Los artículos son los mismos; cada índice dice cuáles tiene y desde qué
-plan. Para saber cuál aplica: si la skill `tucatalogo-api` está instalada,
-`tc-api.sh negocios` muestra la URL de la API de cada negocio —
-`https://api.tucatalogo.co` es Tu Catálogo, cualquier otra es ecommerce a la
-medida—. Si no hay credenciales, asume Tu Catálogo salvo que el usuario diga
-otra cosa.
+plan. Para saber cuál aplica, en este orden:
+
+1. Si la skill `tucatalogo-api` está instalada, `tc-api.sh negocios`
+   muestra la URL de la API de cada negocio: `https://api.tucatalogo.co` es
+   Tu Catálogo; cualquier otra, ecommerce a la medida.
+2. Si no hay credenciales, busca `TUCATALOGO_PLATAFORMA` en el `.env` de la
+   carpeta con `grep '^TUCATALOGO_PLATAFORMA=' .env` (solo esa línea: el
+   `.env` puede tener llaves). `tucatalogo` es Tu Catálogo; `ecommerce`,
+   ecommerce a la medida.
+3. Si no está, pregúntale al usuario una sola vez si su tienda está en
+   tucatalogo.co o es un ecommerce a la medida con dominio propio.
 
 ## Pasos
 
@@ -63,6 +69,8 @@ otra cosa.
    está instalada, ofrece hacerlo por la API después de explicar. Si la
    API no cubre ese cambio, dile en qué pantalla del portal lo hace.
 
-**Si la wiki no lo cubre**, dilo así ("la wiki no habla de esto") y sugiere
-escribirle a soporte por WhatsApp desde el portal. No inventes la
-respuesta.
+**Si la wiki no lo cubre**, dilo así ("la wiki no habla de esto") y no
+inventes la respuesta. Remite a https://tucatalogo.co/como-te-ayudamos: por
+WhatsApp el equipo atiende planes, pagos, acceso a la cuenta y fallas de la
+plataforma, no cómo configurar algo. Si algo no funciona como dice la wiki,
+desde el plan Starter el equipo puede revisar la cuenta.
