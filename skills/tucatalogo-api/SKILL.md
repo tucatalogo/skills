@@ -1,6 +1,6 @@
 ---
 name: tucatalogo-api
-description: Lee y actualiza los datos de un negocio en Tu Catálogo (tucatalogo.co) con su API pública — productos, líneas, colecciones, blogs y pedidos. Úsala cuando pidan consultar, crear, editar o revisar el catálogo de un negocio desde la IA, o cuando pregunten cómo sacar o configurar la api key.
+description: Lee y actualiza los datos de un negocio en Tu Catálogo (tucatalogo.co) con su API pública — productos, líneas, colecciones, blogs, pedidos y la página del catálogo (bloques y modo de visualización; en un ecommerce a la medida es /go del dominio propio). Úsala cuando pidan consultar, crear, editar o revisar el catálogo de un negocio desde la IA, o cuando pregunten cómo sacar o configurar la api key.
 ---
 
 # API de Tu Catálogo
@@ -48,6 +48,9 @@ Imprime la respuesta y al final `[HTTP <código>]`. Prueba primero con
 `GET /api/api-keys/me`.
 
 Las rutas están en [references/endpoints.md](references/endpoints.md).
+Para cambiar la página del catálogo (bloques, banners, carruseles, modo),
+lee primero [references/catalogo.md](references/catalogo.md): en un ecommerce
+a la medida esa página es `/go` del dominio propio, no su inicio.
 Para los campos de cada cuerpo, consulta el contrato completo con
 `GET /api/docs.json`.
 

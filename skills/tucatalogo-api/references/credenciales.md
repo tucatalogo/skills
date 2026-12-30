@@ -1,14 +1,17 @@
 # Cómo sacar tu api key
 
 La api key le da acceso a una IA o a otro sistema a los datos de tu
-negocio: productos, líneas, colecciones, blogs y pedidos.
+negocio: productos, líneas, colecciones, blogs, pedidos y la página del
+catálogo.
 
 ## Antes de empezar
 
 - Tu plan debe incluir API (en Tu Catálogo, Pro o Premium). Si no lo
   incluye, el portal te muestra el botón **Ver planes**.
-- La api key tiene los mismos permisos que el usuario que la crea. Si ese
-  usuario pierde un permiso, la api key también lo pierde.
+- Al crearla eliges sus permisos, entre los que tiene tu usuario. Si después
+  tu usuario pierde uno, la api key también lo pierde.
+- Los permisos de una api key no se cambian: si te falta uno, crea otra y
+  revoca la anterior.
 
 ## Pasos en el portal
 
@@ -16,7 +19,10 @@ negocio: productos, líneas, colecciones, blogs y pedidos.
    [portal.tucatalogo.co](https://portal.tucatalogo.co)).
 2. Ve a **Configuración → API Keys**.
 3. Toca **Nueva api key**, ponle un nombre (ej. "IA en mi computador") y
-   elige cuándo vence: 30, 90, 180 o 365 días, o sin vencimiento.
+   elige cuándo vence: 30, 90, 180 o 365 días, o sin vencimiento. Marca los
+   permisos de lo que vas a hacer; para cambiar la página del catálogo, los
+   de los grupos **Ver la página del catálogo** y **Editar la página del
+   catálogo** (en Tu Catálogo, también los de modo en **Funciones**).
 4. Toca **Descargar**. Se baja un archivo `api-key-<negocio>-<prefijo>.csv`
    con el id de tu negocio, la api key, la URL de la API y el nombre del
    negocio.
