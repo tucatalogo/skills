@@ -3,19 +3,23 @@
 ## De qué página se habla
 
 "El catálogo" es la página que se arma con bloques en el portal. Su
-dirección depende de la URL de la API del negocio (`tc-api.sh negocios`):
+dirección viene en `catalogUrl`, en la respuesta de `GET /api/api-keys/me`:
 
-| URL de la API | Tipo de negocio | Página del catálogo |
+| `operationMode` | Tipo de negocio | `catalogUrl` |
 |---|---|---|
-| `https://api.tucatalogo.co` | Tu Catálogo | `https://<tenantSlug>.tucatalogo.co` |
-| Cualquier otra (`https://api.tutienda.com`) | Ecommerce a la medida | `https://tutienda.com/go` |
+| `multi-tenant` | Tu Catálogo | `https://tunegocio.tucatalogo.co` |
+| `ecommerce-pro` | Ecommerce a la medida | `https://tutienda.com/go` |
+
+Si la respuesta trae `operationMode` pero no `catalogUrl`, ese negocio no
+tiene página de catálogo. Si no trae ninguno de los dos, la plataforma está en
+una versión anterior: guíate por la URL de la API (`tc-api.sh negocios`).
+`https://api.tucatalogo.co` es Tu Catálogo; cualquier otra, un ecommerce a la
+medida, y su catálogo es `/go` del dominio.
 
 En un ecommerce a la medida, "el catálogo" es **siempre `/go`**, nunca la
 página de inicio del dominio: el inicio no se edita por la API. Al hablar con
 el usuario, nombra la dirección completa ("la página titin.com.co/go"). Si te
 pide cambiar el inicio, dile que por aquí no se puede.
-
-`tenantSlug` viene en la respuesta de `GET /api/catalog`.
 
 ## Rutas
 

@@ -45,7 +45,8 @@ TUCATALOGO_NEGOCIO=titin <carpeta-de-esta-skill>/scripts/tc-api.sh GET /api/line
 ```
 
 Imprime la respuesta y al final `[HTTP <código>]`. Prueba primero con
-`GET /api/api-keys/me`.
+`GET /api/api-keys/me`: dice qué permisos tiene la api key, el tipo de tienda
+(`operationMode`) y la dirección de su catálogo (`catalogUrl`).
 
 Las rutas están en [references/endpoints.md](references/endpoints.md).
 Para cambiar la página del catálogo (bloques, banners, carruseles, modo),
