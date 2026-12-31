@@ -96,9 +96,9 @@ La página que se arma con bloques: `<negocio>.tucatalogo.co` en Tu Catálogo y
 [catalogo.md](catalogo.md).
 
 - `GET /api/catalog`
-- `PATCH /api/catalog/display-mode`
-- `PUT /api/catalog/segments`
-- `PATCH /api/settings/branding` (solo la descripción del negocio)
+- `PATCH /api/catalog` (diseño: modo, bloques, colores, encabezado, tarjetas y
+  buscador)
+- `PATCH /api/catalog/profile` (nombre, descripción, logos y redes)
 
 ## Api key
 

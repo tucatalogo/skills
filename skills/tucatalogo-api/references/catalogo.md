@@ -23,37 +23,61 @@ pide cambiar el inicio, dile que por aquí no se puede.
 
 ## Rutas
 
-- `GET /api/catalog`: la página actual. `displayMode` es el modo, `segments`
-  son los bloques, en orden, y `businessDescription` es la descripción del
-  negocio.
-- `PATCH /api/catalog/display-mode` con `{"displayMode":"segments"}`: cambia
-  el modo.
-- `PUT /api/catalog/segments` con `{"segments":[...]}`: guarda los bloques.
-- `PATCH /api/settings/branding` con `{"businessDescription":"..."}`: cambia
-  la descripción.
+- `GET /api/catalog`: la página actual, con el diseño y el perfil.
+- `PATCH /api/catalog`: guarda el **diseño**.
+- `PATCH /api/catalog/profile`: guarda el **perfil del negocio**.
 
-Permisos que debe tener la api key: `page:GetCatalog`,
-`catalog:UpdateDisplayMode`, `catalog:UpdateSegments` y, para la descripción,
-`tenant:UpdateBrandingSettings`. En Tu Catálogo, cambiar
-a un modo distinto de `feed` pide además su permiso
+Los dos `PATCH` cambian solo los campos que envías, con los mismos nombres con
+que se leen. Si usas los dos, espera la respuesta de uno antes de enviar el
+otro: a la vez, uno puede deshacer lo que guardó el otro.
+
+| Ruta | Campo | Qué es | Permiso de la api key |
+|---|---|---|---|
+| `/api/catalog` | `displayMode` | Modo de la página | `catalog:UpdateDisplayMode` |
+| | `segments` | Bloques, en orden | `catalog:UpdateSegments` |
+| | `stackColors` | Colores e imagen de fondo | `catalog:UpdateDesign` |
+| | `headerDesign` | Estilo del encabezado | `catalog:UpdateDesign` |
+| | `productItemDesign` | Estilo de las tarjetas de producto | `catalog:UpdateDesign` |
+| | `showSearchBar` | Mostrar el buscador | `catalog:UpdateDesign` |
+| `/api/catalog/profile` | `businessName` | Nombre del negocio | `tenant:UpdateBrandingSettings` |
+| | `businessDescription` | Descripción | `tenant:UpdateBrandingSettings` |
+| | `logoIconUrl`, `logoHorizontalUrl` | Logos | `tenant:UpdateBrandingSettings` |
+| | `socialNetworks` | Redes | `tenant:UpdateBrandingSettings` |
+
+Leer la página y guardar el diseño piden además `page:GetCatalog`. En Tu
+Catálogo, cambiar a un modo distinto de `feed` pide su permiso
 `feature:ActivateDisplayMode…`, que depende del plan. Revísalos con
 `GET /api/api-keys/me`. Los permisos de una api key no se cambian: si faltan,
 el usuario crea otra.
 
-Si `GET /api/catalog` responde 404, esa plataforma todavía no tiene estas
-rutas: el cambio se hace en el portal, en **Mi catálogo → Editor de catálogo**.
+Si una ruta responde 404, esa plataforma todavía no la tiene: el cambio se
+hace en el portal, en **Mi catálogo**.
 
-## Descripción del negocio
+## Diseño
 
-Es el texto del encabezado de la página. También es la descripción que la
-página le da a Google. Máximo 500 caracteres; lo mejor son una o dos líneas.
+- Si cambias varias cosas del diseño, envíalas en **un solo** `PATCH
+  /api/catalog`: se guardan todas o ninguna, y queda una sola versión en el
+  historial.
+- `segments` reemplaza la lista completa (ver "Guardar bloques").
+- `stackColors` cambia solo los colores que envías: `primary`, `secondary`,
+  `emphasis`, `background`, `details`, `text` y `backgroundImageUrl`.
+- Los valores de `headerDesign` y `productItemDesign` están en
+  `GET /api/docs.json`.
 
-- Es lo único que esa ruta acepta: el nombre, el logo, las redes y el
-  WhatsApp se cambian en el portal, en **Mi catálogo → Perfil del negocio**.
-- No queda en el historial de versiones. Antes de cambiarla, muéstrale al
-  usuario el texto actual: es la única forma de devolverla.
-- Si la ruta responde 404, esa plataforma todavía no la tiene: el cambio se
-  hace en el portal, en el mismo lugar.
+## Perfil del negocio
+
+- `businessName` también sale en los avisos de los pedidos, no solo en la
+  página. Avísalo antes de cambiarlo.
+- `businessDescription` es el texto del encabezado y la descripción que la
+  página le da a Google. Máximo 500 caracteres; lo mejor son una o dos líneas.
+- Los logos deben ser imágenes ya subidas a la plataforma; las de otros sitios
+  se rechazan. `""` quita el logo.
+- `socialNetworks` reemplaza la lista completa, en orden:
+  `[{"network":"instagram","url":"https://instagram.com/tunegocio"}]`.
+- El WhatsApp no se cambia por la API: se hace en el portal, en
+  **Mi catálogo → Perfil del negocio**.
+- El perfil no queda en el historial de versiones. Antes de cambiarlo,
+  muéstrale al usuario lo que hay: es la única forma de devolverlo.
 
 ## Modos
 
@@ -67,8 +91,8 @@ página le da a Google. Máximo 500 caracteres; lo mejor son una o dos líneas.
 Un carrusel de productos solo cabe en `segments` o `mix`.
 
 **Cuidado:** pasar de `segments` o `mix` a `feed` o `catalog` quita los
-bloques y deja uno solo con los enlaces del negocio. Avísalo antes de pedir
-la confirmación.
+bloques y deja uno solo con los enlaces del negocio, a menos que en el mismo
+envío mandes los bloques nuevos. Avísalo antes de pedir la confirmación.
 
 ## Guardar bloques
 
@@ -89,8 +113,8 @@ la confirmación.
 3. Haz el cambio. Los bloques que ya existían conservan su `id` y su `type`;
    los nuevos van sin `id`.
 4. Muestra cómo queda la página, bloque por bloque, y pide confirmación.
-5. Envía **la lista completa**: `PUT` reemplaza todo, así que un bloque que no
-   envíes se borra de la página.
+5. Envía **la lista completa** en `segments`: reemplaza todo, así que un bloque
+   que no envíes se borra de la página.
 6. Vuelve a leer `GET /api/catalog` y confirma que quedó bien.
 
 Ejemplo de un título con su carrusel de productos reales:
@@ -115,5 +139,5 @@ negocio; las de otros sitios se rechazan.
 
 ## Devolver un cambio
 
-Cada cambio de modo o de bloques guarda la versión anterior. Se recupera en el portal, en
+Cada cambio del diseño guarda la versión anterior. Se recupera en el portal, en
 **Mi catálogo → Editor de catálogo → Historial de versiones**.
