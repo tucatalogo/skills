@@ -98,6 +98,7 @@ La página que se arma con bloques: `<negocio>.tucatalogo.co` en Tu Catálogo y
 - `GET /api/catalog`
 - `PATCH /api/catalog/display-mode`
 - `PUT /api/catalog/segments`
+- `PATCH /api/settings/branding` (solo la descripción del negocio)
 
 ## Api key
 

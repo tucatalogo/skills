@@ -23,14 +23,18 @@ pide cambiar el inicio, dile que por aquí no se puede.
 
 ## Rutas
 
-- `GET /api/catalog`: la página actual. `displayMode` es el modo y `segments`
-  son los bloques, en orden.
+- `GET /api/catalog`: la página actual. `displayMode` es el modo, `segments`
+  son los bloques, en orden, y `businessDescription` es la descripción del
+  negocio.
 - `PATCH /api/catalog/display-mode` con `{"displayMode":"segments"}`: cambia
   el modo.
 - `PUT /api/catalog/segments` con `{"segments":[...]}`: guarda los bloques.
+- `PATCH /api/settings/branding` con `{"businessDescription":"..."}`: cambia
+  la descripción.
 
 Permisos que debe tener la api key: `page:GetCatalog`,
-`catalog:UpdateDisplayMode` y `catalog:UpdateSegments`. En Tu Catálogo, cambiar
+`catalog:UpdateDisplayMode`, `catalog:UpdateSegments` y, para la descripción,
+`tenant:UpdateBrandingSettings`. En Tu Catálogo, cambiar
 a un modo distinto de `feed` pide además su permiso
 `feature:ActivateDisplayMode…`, que depende del plan. Revísalos con
 `GET /api/api-keys/me`. Los permisos de una api key no se cambian: si faltan,
@@ -38,6 +42,18 @@ el usuario crea otra.
 
 Si `GET /api/catalog` responde 404, esa plataforma todavía no tiene estas
 rutas: el cambio se hace en el portal, en **Mi catálogo → Editor de catálogo**.
+
+## Descripción del negocio
+
+Es el texto del encabezado de la página. También es la descripción que la
+página le da a Google. Máximo 500 caracteres; lo mejor son una o dos líneas.
+
+- Es lo único que esa ruta acepta: el nombre, el logo, las redes y el
+  WhatsApp se cambian en el portal, en **Mi catálogo → Perfil del negocio**.
+- No queda en el historial de versiones. Antes de cambiarla, muéstrale al
+  usuario el texto actual: es la única forma de devolverla.
+- Si la ruta responde 404, esa plataforma todavía no la tiene: el cambio se
+  hace en el portal, en el mismo lugar.
 
 ## Modos
 
@@ -99,5 +115,5 @@ negocio; las de otros sitios se rechazan.
 
 ## Devolver un cambio
 
-Cada cambio guarda la versión anterior. Se recupera en el portal, en
+Cada cambio de modo o de bloques guarda la versión anterior. Se recupera en el portal, en
 **Mi catálogo → Editor de catálogo → Historial de versiones**.
