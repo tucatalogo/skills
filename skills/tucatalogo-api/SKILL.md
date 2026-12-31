@@ -28,14 +28,14 @@ Antes de la primera llamada corre `tc-api.sh negocios`:
 `tc-api.sh negocios` nunca muestra la llave. Tampoco abras ni imprimas los
 CSV tú: el script los lee.
 
-Si las variables `TUCATALOGO_TENANT_ID` y `TUCATALOGO_API_KEY` están
-definidas (entorno o `.env`), el script las usa en vez de los CSV. Un CSV
-viejo, sin URL, usa `TUCATALOGO_API_URL` o `https://api.tucatalogo.co`.
+Las credenciales salen solo del CSV: el script no lee `.env` ni llaves en
+variables de entorno. Si un CSV no trae la URL de la API, pide al usuario
+crear una api key nueva y descargar su CSV.
 
 ## 2. Llamadas
 
 Usa el script de esta skill, corriéndolo desde la carpeta de trabajo del
-usuario (ahí busca el `.env` y `credentials/`):
+usuario (ahí busca `credentials/`):
 
 ```bash
 <carpeta-de-esta-skill>/scripts/tc-api.sh GET /api/api-keys/me
@@ -63,8 +63,7 @@ Para los campos de cada cuerpo, consulta el contrato completo con
   con un resumen, no uno por uno.
 - Antes de editar algo, léelo con GET: no sobrescribas campos que no te
   pidieron cambiar.
-- Nunca imprimas, copies ni guardes la api key fuera de `credentials/` o
-  `.env`.
+- Nunca imprimas, copies ni guardes la api key fuera de `credentials/`.
 - Un 401 o 403 es un problema de la api key (vencida, revocada o de otro
   negocio): no reintentes, avisa al usuario.
 - Textos para el cliente final: en español de Colombia, cortos y

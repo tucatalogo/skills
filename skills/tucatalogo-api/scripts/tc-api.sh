@@ -10,33 +10,17 @@
 # Todo lo que no sea GET cambia datos reales de tu negocio: exige --yes al
 # final para que no salga por accidente.
 #
-# Credenciales: copia el CSV que descargas del portal, sin editarlo, a
-# credentials/ (cualquier nombre terminado en .csv). Trae el id del negocio,
-# la api key, la URL de la API y el nombre del negocio. Puedes tener varios:
-# con mas de uno, elige con TUCATALOGO_NEGOCIO=<parte del nombre>.
-#
-# Variables opcionales (en el entorno o en un .env donde lo corres):
-#   TUCATALOGO_NEGOCIO      Cual negocio usar si hay varios CSV
-#   TUCATALOGO_CREDENTIALS  Usar solo este CSV
-#   TUCATALOGO_TENANT_ID    Id del negocio, en vez del CSV (con la api key)
-#   TUCATALOGO_API_KEY      Api key, en vez del CSV (con el id)
-#   TUCATALOGO_API_URL      URL de la API si el CSV no la trae (CSV viejo).
-#                           Por defecto https://api.tucatalogo.co
+# Credenciales: salen solo del CSV que descargas del portal. Copialo, sin
+# editarlo, a credentials/ (cualquier nombre terminado en .csv). Trae el id
+# del negocio, la api key, la URL de la API y el nombre del negocio. Puedes
+# tener varios: con mas de uno, elige con TUCATALOGO_NEGOCIO=<parte del
+# nombre> antes del comando.
 set -euo pipefail
 
-if [ -f .env ]; then
-  set -a
-  # shellcheck disable=SC1091
-  . ./.env
-  set +a
-fi
-
 if [ $# -lt 1 ] || { [ "$1" != "negocios" ] && [ $# -lt 2 ]; }; then
-  sed -n '2,24p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'
   exit 1
 fi
-
-DEFAULT_API_URL="https://api.tucatalogo.co"
 
 # Minusculas y sin tildes, para comparar nombres de negocio.
 normalize() {
@@ -47,7 +31,7 @@ normalize() {
 }
 
 # Lee la fila de datos de un CSV del portal en C_TENANT, C_KEY, C_URL y
-# C_NAME. El CSV viejo (tenantId,apiKey) deja C_URL y C_NAME vacios.
+# C_NAME.
 # tenantName va de ultimo: si trae comas, se quedan en C_NAME.
 read_csv() {
   C_TENANT="" C_KEY="" C_URL="" C_NAME=""
@@ -65,6 +49,7 @@ display_name() {
 }
 
 CSV_FILES=()
+# Uso interno: record-change fija asi el CSV del negocio que ya eligio.
 if [ -n "${TUCATALOGO_CREDENTIALS:-}" ]; then
   [ -f "$TUCATALOGO_CREDENTIALS" ] || {
     echo "No existe $TUCATALOGO_CREDENTIALS" >&2
@@ -101,65 +86,57 @@ BODY="${3:-}"
 CONFIRM="${4:-${3:-}}"
 [ "$BODY" = "--yes" ] && BODY=""
 
-TENANT_ID="" API_KEY="" API_URL=""
-
-if [ -n "${TUCATALOGO_TENANT_ID:-}" ] && [ -n "${TUCATALOGO_API_KEY:-}" ]; then
-  TENANT_ID="$TUCATALOGO_TENANT_ID"
-  API_KEY="$TUCATALOGO_API_KEY"
-elif [ ${#CSV_FILES[@]} -eq 0 ]; then
+if [ ${#CSV_FILES[@]} -eq 0 ]; then
   echo "Faltan credenciales: copia el CSV del portal a credentials/" >&2
-  echo "(o define TUCATALOGO_TENANT_ID y TUCATALOGO_API_KEY)." >&2
   exit 1
-else
-  CHOSEN=""
-  if [ ${#CSV_FILES[@]} -eq 1 ]; then
-    CHOSEN="${CSV_FILES[0]}"
-  elif [ -n "${TUCATALOGO_NEGOCIO:-}" ]; then
-    NEEDLE="$(normalize "$TUCATALOGO_NEGOCIO")"
-    MATCHES=0
-    for f in "${CSV_FILES[@]}"; do
-      read_csv "$f"
-      HAYSTACK="$(normalize "$C_NAME $(basename "$f" .csv)")"
-      case "$HAYSTACK" in
-        *"$NEEDLE"*) CHOSEN="$f"; MATCHES=$((MATCHES + 1)) ;;
-      esac
-    done
-    if [ "$MATCHES" -ne 1 ]; then
-      if [ "$MATCHES" -eq 0 ]; then
-        echo "Ningun negocio coincide con \"$TUCATALOGO_NEGOCIO\"." >&2
-      else
-        echo "Varios negocios coinciden con \"$TUCATALOGO_NEGOCIO\"." >&2
-      fi
-      CHOSEN=""
-    fi
-  else
-    echo "Hay varios negocios configurados: elige uno con TUCATALOGO_NEGOCIO=<nombre>." >&2
-  fi
-  if [ -z "$CHOSEN" ]; then
-    echo "Negocios disponibles:" >&2
-    list_negocios >&2
-    exit 1
-  fi
-  read_csv "$CHOSEN"
-  TENANT_ID="$C_TENANT"
-  API_KEY="$C_KEY"
-  API_URL="$C_URL"
-  if [ -z "$TENANT_ID" ] || [ -z "$API_KEY" ]; then
-    echo "El CSV $CHOSEN no trae tenantId y apiKey en la segunda linea." >&2
-    exit 1
-  fi
 fi
 
-# La URL del CSV manda (y debe ser https); la variable solo cubre CSV viejos
-# sin apiUrl.
-if [ -n "$API_URL" ]; then
-  case "$API_URL" in
-    https://*) ;;
-    *) echo "La URL del CSV debe empezar por https:// ($API_URL)" >&2; exit 1 ;;
-  esac
+CHOSEN=""
+if [ ${#CSV_FILES[@]} -eq 1 ]; then
+  CHOSEN="${CSV_FILES[0]}"
+elif [ -n "${TUCATALOGO_NEGOCIO:-}" ]; then
+  NEEDLE="$(normalize "$TUCATALOGO_NEGOCIO")"
+  MATCHES=0
+  for f in "${CSV_FILES[@]}"; do
+    read_csv "$f"
+    HAYSTACK="$(normalize "$C_NAME $(basename "$f" .csv)")"
+    case "$HAYSTACK" in
+      *"$NEEDLE"*) CHOSEN="$f"; MATCHES=$((MATCHES + 1)) ;;
+    esac
+  done
+  if [ "$MATCHES" -ne 1 ]; then
+    if [ "$MATCHES" -eq 0 ]; then
+      echo "Ningun negocio coincide con \"$TUCATALOGO_NEGOCIO\"." >&2
+    else
+      echo "Varios negocios coinciden con \"$TUCATALOGO_NEGOCIO\"." >&2
+    fi
+    CHOSEN=""
+  fi
+else
+  echo "Hay varios negocios configurados: elige uno con TUCATALOGO_NEGOCIO=<nombre>." >&2
 fi
-API_URL="${API_URL:-${TUCATALOGO_API_URL:-$DEFAULT_API_URL}}"
-API_URL="${API_URL%/}"
+if [ -z "$CHOSEN" ]; then
+  echo "Negocios disponibles:" >&2
+  list_negocios >&2
+  exit 1
+fi
+read_csv "$CHOSEN"
+TENANT_ID="$C_TENANT"
+API_KEY="$C_KEY"
+API_URL="$C_URL"
+if [ -z "$TENANT_ID" ] || [ -z "$API_KEY" ]; then
+  echo "El CSV $CHOSEN no trae tenantId y apiKey en la segunda linea." >&2
+  exit 1
+fi
+
+case "$API_URL" in
+  https://*) ;;
+  "")
+    echo "El CSV $CHOSEN no trae la URL de la API: crea una api key nueva en el portal y descarga su CSV." >&2
+    exit 1
+    ;;
+  *) echo "La URL del CSV debe empezar por https:// ($API_URL)" >&2; exit 1 ;;
+esac
 
 if [ "$METHOD" != "GET" ] && [ "$CONFIRM" != "--yes" ]; then
   echo "$METHOD $URL_PATH cambia datos reales de tu negocio: repite con --yes" >&2

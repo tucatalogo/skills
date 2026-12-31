@@ -25,9 +25,8 @@ plan. Para saber cuál aplica, en este orden:
    muestra la URL de la API de cada negocio: `https://api.tucatalogo.co` es
    Tu Catálogo; cualquier otra, ecommerce a la medida.
 2. Si no hay credenciales, busca `TUCATALOGO_PLATAFORMA` en el `.env` de la
-   carpeta con `grep '^TUCATALOGO_PLATAFORMA=' .env` (solo esa línea: el
-   `.env` puede tener llaves). `tucatalogo` es Tu Catálogo; `ecommerce`,
-   ecommerce a la medida.
+   carpeta con `grep '^TUCATALOGO_PLATAFORMA=' .env`. `tucatalogo` es Tu
+   Catálogo; `ecommerce`, ecommerce a la medida.
 3. Si no está, pregúntale al usuario una sola vez si su tienda está en
    tucatalogo.co o es un ecommerce a la medida con dominio propio.
 

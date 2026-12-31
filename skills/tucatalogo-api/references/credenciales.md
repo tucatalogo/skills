@@ -45,18 +45,13 @@ tienes:
 <carpeta-de-la-skill>/scripts/tc-api.sh negocios
 ```
 
-**Sin CSV** (opcional): define en el entorno o en un `.env`
-`TUCATALOGO_TENANT_ID` y `TUCATALOGO_API_KEY`, y `TUCATALOGO_API_URL` si
-tu negocio no está en tucatalogo.co.
-
-**CSV descargado antes** (solo `tenantId,apiKey`): sigue sirviendo. Si tu
-negocio no está en tucatalogo.co, define `TUCATALOGO_API_URL`, o crea una
-api key nueva para bajar el CSV completo.
+El CSV es la única forma de dar las credenciales: no se leen de un `.env`
+ni de variables de entorno.
 
 ## Cuidados
 
-- Nunca subas el CSV ni el `.env` a GitHub ni los pegues en un chat. Deja
-  `credentials/` y `.env` en tu `.gitignore`.
+- Nunca subas el CSV a GitHub ni lo pegues en un chat. Deja `credentials/`
+  en tu `.gitignore`.
 - Si crees que alguien la vio, revócala en **Configuración → API Keys** y
   crea otra.
 
@@ -71,4 +66,6 @@ Debe terminar en `[HTTP 200]`. Errores comunes:
 - **Faltan credenciales**: no hay ningún CSV en `credentials/`.
 - **Hay varios negocios configurados**: di en cuál trabajar
   (`TUCATALOGO_NEGOCIO=<nombre>`).
+- **El CSV no trae la URL de la API**: crea una api key nueva y descarga su
+  CSV.
 - **401 / 403**: la api key venció, se revocó o es de otro negocio.
