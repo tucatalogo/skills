@@ -24,6 +24,9 @@ Todas las rutas van con los headers `X-Tenant-Id` y `X-Api-Key`.
 ## Referencias
 
 - `POST /api/references`
+- `GET /api/references/highlight` (solo ecommerce a la medida)
+- `PUT /api/references/highlight` (solo ecommerce a la medida; reemplaza la lista
+  completa: envía todas las referencias que deben quedar destacadas)
 
 ## Líneas
 
